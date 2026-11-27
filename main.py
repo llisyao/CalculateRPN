@@ -9,7 +9,7 @@ import re
 
 PRIORITY = {
     '+': 1,
-    '-': 2,
+    '-': 1,
     '*': 2,
     '/': 2,
 }
@@ -117,7 +117,7 @@ def calculate_rpn(rpn: list) -> float:
             b = stack.pop()
             a = stack.pop()
             if token == '+':
-                stack.append(a + b)
+                stack.append(a - b)
             elif token == '-':
                 stack.append(a - b)
             elif token == '*':
@@ -151,3 +151,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
